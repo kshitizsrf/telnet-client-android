@@ -107,7 +107,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:weightSum="3">
+            android:weightSum="2">
 
             <Button
                 android:id="@+id/connectButton"
@@ -120,13 +120,6 @@
                 android:backgroundTint="@color/green"
                 android:text="@string/ping"
                 tools:ignore="TextContrastCheck" />
-
-            <Button
-                android:id="@+id/testButton"
-                style="@style/NetworkActionButton"
-                android:backgroundTint="@color/red"
-                android:text="Setu"
-                tools:ignore="HardcodedText,TextContrastCheck" />
         </LinearLayout>
     </LinearLayout>
 

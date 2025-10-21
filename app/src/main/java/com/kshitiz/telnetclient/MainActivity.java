@@ -3,11 +3,8 @@ package com.kshitiz.telnetclient;
 import static android.view.View.VISIBLE;
 
 import android.annotation.SuppressLint;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -32,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
     public static Button connectButton, pingButton;
     public static InetAddress resolvedAddress = null;
     public static LoadingTask loadingTask = new LoadingTask();
-    SharedPreferences sharedPrefs;
+    private SharedPreferences sharedPrefs;
     private EditText ipEditText, portEditText;
     private TelnetTask telnetTask;
     private RadioGroup portRequiredRadioGroup;
@@ -82,8 +79,8 @@ public class MainActivity extends AppCompatActivity {
         });
         connectButton.setOnClickListener(v -> {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            imm.hideSoftInputFromWindow(ipEditText.getWindowToken(), InputMethodManager.RESULT_UNCHANGED_SHOWN);
-            imm.hideSoftInputFromWindow(portEditText.getWindowToken(), InputMethodManager.RESULT_UNCHANGED_SHOWN);
+            imm.hideSoftInputFromWindow(ipEditText.getWindowToken(), InputMethodManager.HIDE_IMPLICIT_ONLY);
+            imm.hideSoftInputFromWindow(portEditText.getWindowToken(), InputMethodManager.HIDE_IMPLICIT_ONLY);
 
             if (resolvedAddress == null) {
                 // Connect
@@ -117,26 +114,6 @@ public class MainActivity extends AppCompatActivity {
 
                 changeButtonLayout(getColor(R.color.default_button), R.string.connect);
                 resultTextView.append("\nDisconnected.\n");
-            }
-        });
-
-
-        Button testButton = findViewById(R.id.testButton);
-        testButton.setOnClickListener(v -> {
-            Intent intent = new Intent();
-            intent.setComponent(new ComponentName(
-                    "com.polarisgrids.uppcl.gomati.meter.setu",
-                    "gurux.dlms.android.activities.SplashActivity"
-            ));
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            try {
-                startActivity(intent);
-            } catch (Exception e) {
-                // fallback → open Zomato in Play Store
-                Intent playStoreIntent = new Intent(Intent.ACTION_VIEW,
-                        Uri.parse("market://details?id=com.polarisgrids.uppcl.saryu"));
-                playStoreIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(playStoreIntent);
             }
         });
     }

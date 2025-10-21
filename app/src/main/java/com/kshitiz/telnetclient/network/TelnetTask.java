@@ -1,6 +1,5 @@
 package com.kshitiz.telnetclient.network;
 
-import static com.kshitiz.telnetclient.LoadingTask.outputLine;
 import static com.kshitiz.telnetclient.MainActivity.changeButtonLayout;
 import static com.kshitiz.telnetclient.MainActivity.inetAddresses;
 import static com.kshitiz.telnetclient.MainActivity.loadingTask;
@@ -23,10 +22,9 @@ import java.net.Socket;
 public class TelnetTask extends AsyncTask<Object, Void, Boolean> {
 
     private static final int DEFAULT_PORT = 23; // Default Telnet port
-
-    Context context;
-    Socket socket;
-    StringBuilder s1;
+    private Context context;
+    private Socket socket;
+    private StringBuilder s1;
 
     @Override
     protected Boolean doInBackground(Object... params) {

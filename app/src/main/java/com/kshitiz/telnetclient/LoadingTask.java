@@ -10,7 +10,7 @@ public class LoadingTask {
     private Runnable runnable;
     private boolean isRunning = false;
     public static String outputLine = ".";
-    String outputLinePrev;
+    private String outputLinePrev;
 
     public LoadingTask() {
         handler = new Handler(Looper.getMainLooper()); // Handler associated with the main thread
@@ -50,7 +50,8 @@ public class LoadingTask {
             runnable = new Runnable() {
                 @Override
                 public void run() {
-                    if (!resultTextView.getText().toString().equals("...")) resultTextView.append(".");
+                    if (!resultTextView.getText().toString().equals("..."))
+                        resultTextView.append(".");
                     else resultTextView.setText("");
                     if (isRunning) {
                         handler.postDelayed(this, 50);
