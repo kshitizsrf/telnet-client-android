@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Telnet Client</string>
+    <string name="enter_ip_address">Enter IP Address</string>
+    <string name="enter_port">Enter Port Number (Optional)</string>
+    <string name="connect">Connect</string>
+    <string name="select_ip">Select IP</string>
+    <string name="stop">Stop</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="reset">Reset</string>
+    <string name="ping">Ping</string>
+    <string name="specific_port_required">Specific port required?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <string-array name="ip_versions">
+        <item>IPv4</item>
+        <item>IPv6</item>
+    </string-array>
+</resources>
